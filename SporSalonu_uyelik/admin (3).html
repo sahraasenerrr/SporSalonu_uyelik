@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yönetim Paneli | NMS CLUB</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container { padding: 120px 8%; }
+        .member-table { width: 100%; border-collapse: collapse; background: #111; margin-top: 30px; }
+        .member-table th, .member-table td { padding: 15px; text-align: left; border-bottom: 1px solid #222; }
+        .member-table th { color: var(--neon); font-family: 'Archivo Black'; }
+        .delete-btn { color: #ff4444; cursor: pointer; font-weight: bold; background: none; border: 1px solid #ff4444; padding: 5px 10px; transition: 0.3s; }
+        .delete-btn:hover { background: #ff4444; color: white; }
+        
+        .add-member-bar { background: #111; padding: 20px; border: 1px solid var(--neon); display: flex; gap: 15px; margin-bottom: 30px; }
+        .add-member-bar input { background: #000; border: 1px solid #333; color: white; padding: 10px; flex: 1; outline: none; }
+        .add-member-bar input:focus { border-color: var(--neon); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NMS <span>YÖNETİM</span></div>
+        <div class="nav-links"><a href="index.html">ÇIKIŞ YAP</a></div>
+    </nav>
+
+    <div class="admin-container">
+        <h2 style="font-family:'Archivo Black'; margin-bottom: 30px;">ÜYE <span>YÖNETİMİ</span></h2>
+        
+        <!-- Üye Ekleme Formu -->
+        <div class="add-member-bar">
+            <input type="text" id="newMemberName" placeholder="Ad Soyad">
+            <input type="email" id="newMemberEmail" placeholder="E-posta">
+            <button class="cta-main" style="padding: 10px 20px; box-shadow: none;" onclick="addMember()">YENİ ÜYE EKLE</button>
+        </div>
+
+        <table class="member-table">
+            <thead>
+                <tr>
+                    <th>AD SOYAD</th>
+                    <th>E-POSTA</th>
+                    <th>PAKET</th>
+                    <th>İŞLEMLER</th>
+                </tr>
+            </thead>
+            <tbody id="memberList">
+                <!-- Varsayılan Üyeler -->
+                <tr>
+                    <td>Sahra Aydın</td>
+                    <td>sahra@email.com</td>
+                    <td>VIP</td>
+                    <td><button class="delete-btn" onclick="deleteRow(this)">SİSTEMDEN SİL</button></td>
+                </tr>
+                <tr>
+                    <td>Can Yılmaz</td>
+                    <td>can@email.com</td>
+                    <td>Standart</td>
+                    <td><button class="delete-btn" onclick="deleteRow(this)">SİSTEMDEN SİL</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function addMember() {
+            // Inputlardaki değerleri alıyoruz
+            const name = document.getElementById("newMemberName").value;
+            const email = document.getElementById("newMemberEmail").value;
+            const table = document.getElementById("memberList");
+
+            // Boş bırakılmasını engelliyoruz
+            if (name === "" || email === "") {
+                alert("Lütfen tüm alanları doldurun!");
+                return;
+            }
+
+            // Yeni bir satır oluşturuyoruz
+            const row = table.insertRow();
+            
+            // Satırın içeriğini dolduruyoruz
+            row.innerHTML = `
+                <td>${name}</td>
+                <td>${email}</td>
+                <td>Standart</td>
+                <td><button class="delete-btn" onclick="deleteRow(this)">SİSTEMDEN SİL</button></td>
+            `;
+
+            // Formu temizliyoruz
+            document.getElementById("newMemberName").value = "";
+            document.getElementById("newMemberEmail").value = "";
+        }
+
+        // Silme fonksiyonu
+        function deleteRow(btn) {
+            if(confirm("Bu üyeyi silmek istediğinize emin misiniz?")) {
+                const row = btn.parentNode.parentNode;
+                row.parentNode.removeChild(row);
+            }
+        }
+    </script>
+</body>
+</html>

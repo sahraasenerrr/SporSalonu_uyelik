@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hakkımızda | NMS CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #050505; color: white; overflow-x: hidden; }
+        .about-wrapper { padding: 100px 10%; position: relative; }
+        
+        /* Arka plana büyük bir NMS yazısı (Dekoratif) */
+        .bg-text { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-family: 'Archivo Black'; font-size: 40vw; color: rgba(255,255,255,0.02);
+            z-index: -1; white-space: nowrap; pointer-events: none;
+        }
+
+        .header-section { margin-bottom: 80px; }
+        .header-section h1 { font-family: 'Archivo Black'; font-size: 80px; line-height: 0.9; margin: 0; }
+        .header-section h1 span { color: var(--neon); }
+
+        /* İstatistik Paneli */
+        .stats-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 60px;
+        }
+        .stat-item h2 { font-family: 'Archivo Black'; font-size: 60px; color: var(--neon); margin: 0; }
+        .stat-item p { font-family: 'Inter'; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-top: 10px; }
+
+        /* Vizyon ve Bilgi Kısmı */
+        .info-section { 
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 100px; margin-top: 100px;
+        }
+        .info-box h3 { font-family: 'Archivo Black'; font-size: 20px; border-bottom: 2px solid var(--neon); display: inline-block; padding-bottom: 5px; margin-bottom: 20px; }
+        .info-box p { color: #aaa; line-height: 1.8; font-size: 16px; }
+
+        .back-btn { position: fixed; top: 30px; right: 40px; color: white; text-decoration: none; font-family: 'Inter'; font-size: 11px; letter-spacing: 2px; border: 1px solid rgba(255,255,255,0.2); padding: 8px 15px; z-index: 1000; transition: 0.3s; }
+        .back-btn:hover { background: white; color: black; }
+    </style>
+</head>
+<body>
+    <div class="bg-text">NMS</div>
+    <a href="index.html" class="back-btn">KAPAT ✕</a>
+
+    <div class="about-wrapper">
+        <div class="header-section">
+            <h1>SINIRLARI<br><span>ZORLA.</span></h1>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>2026</h2>
+                <p>Kuruluş Yılı</p>
+            </div>
+            <div class="stat-item">
+                <h2>04</h2>
+                <p>Aktif Şube</p>
+            </div>
+            <div class="stat-item">
+                <h2>1.2K+</h2>
+                <p>Toplam Üye</p>
+            </div>
+            <div class="stat-item">
+                <h2>24/7</h2>
+                <p>Kesintisiz Erişim</p>
+            </div>
+        </div>
+<div class="location-list">
+    <div class="loc-item">
+        <h4>BAŞAKŞEHİR</h4>
+        <p>Merkez Şube</p>
+    </div>
+    <div class="loc-item">
+        <h4>BAĞCILAR</h4>
+        <p>NMS Express</p>
+    </div>
+    <div class="loc-item">
+        <h4>KADIKÖY</h4>
+        <p>Premium Lounge</p>
+    </div>
+    <div class="loc-item">
+        <h4>ÜMRANİYE</h4>
+        <p>Performance Lab</p>
+    </div>
+</div>
+        <div class="info-section">
+            <div class="info-box">
+                <h3>VİZYONUMUZ</h3>
+                <p>NMS Club, butik spor salonu anlayışını lüks ve disiplinle harmanlayarak, üyelerine en saf antrenman deneyimini sunmayı amaçlar.</p>
+            </div>
+            <div class="info-box">
+                <h3>KULÜP HAKKINDA</h3>
+                <p>2026 yılında İstanbul merkezli kurulan NMS Club, kısa sürede 4 farklı şubeye ulaşarak premium fitness sektöründe standartları belirledi. M4 işlemcili üyelik takip sistemlerimiz ve profesyonel eğitmen kadromuzla, sporun geleceğini bugün yaşatıyoruz.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

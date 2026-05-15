@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Üyelik Paketleri | NMS CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .p-container { padding: 120px 8%; text-align: center; }
+        .p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; }
+        
+        .p-card { 
+            background: #111; 
+            padding: 50px 30px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: 0.4s; 
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Gold Paket Öne Çıkarma */
+        .p-card.popular { 
+            border: 2px solid var(--neon); 
+            transform: scale(1.05); 
+            background: #0d0d0d;
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.1);
+        }
+
+        .p-card h3 { font-family: 'Archivo Black'; font-size: 26px; letter-spacing: 1px; margin-bottom: 20px; }
+        .price { font-size: 50px; color: var(--neon); font-weight: 900; margin-bottom: 10px; }
+        .price span { font-size: 16px; color: #666; font-weight: 400; }
+        
+        .p-card ul { list-style: none; text-align: left; margin: 30px 0; flex-grow: 1; }
+        .p-card ul li { 
+            padding: 15px 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.03); 
+            color: #bbb; 
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .p-card ul li::before { content: '✓'; color: var(--neon); margin-right: 10px; font-weight: bold; }
+        .p-card ul li.disabled { opacity: 0.3; text-decoration: line-through; }
+        .p-card ul li.disabled::before { content: '✕'; color: #ff4444; }
+
+        .pop-tag { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+            background: var(--neon); color: black; padding: 6px 20px; 
+            font-size: 12px; font-weight: 900; text-transform: uppercase; 
+        }
+
+        .select-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 15px;
+            font-family: 'Archivo Black';
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .p-card.popular .select-btn {
+            background: var(--neon);
+            border-color: var(--neon);
+            color: black;
+        }
+
+        .select-btn:hover { background: white; color: black; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NMS <span>CLUB</span></div>
+        <div class="nav-links">
+            <a href="index.html">ANA SAYFA</a>
+            <a href="egitmenler.html">EĞİTMENLER</a>
+        </div>
+    </nav>
+
+    <div class="p-container">
+        <div class="section-title">
+            <h2>ÜYELİK <span>PAKETLERİ</span></h2>
+            <p>Sınırlarını zorlamaya hazır mısın? Hedefine en uygun üyeliği seç.</p>
+        </div>
+
+        <div class="p-grid">
+            <div class="p-card">
+                <h3>STANDART</h3>
+                <div class="price">950₺ <span>/ ay</span></div>
+                <ul>
+                    <li>Haftaiçi & Haftasonu Erişim</li>
+                    <li>Tüm Fitness Alanları</li>
+                    <li>Soyunma Odası & Duş</li>
+                    <li class="disabled">Havuz & Sauna</li>
+                    <li class="disabled">Özel Ders (PT)</li>
+                </ul>
+                <a href="javascript:void(0)" class="select-btn" onclick="selectAndRedirect('standart')">PAKETİ SEÇ</a>
+            </div>
+
+            <div class="p-card popular">
+                <div class="pop-tag">EN ÇOK TERCİH EDİLEN</div>
+                <h3>GOLD</h3>
+                <div class="price">1.500₺ <span>/ ay</span></div>
+                <ul>
+                    <li>Tüm Standart Özellikler</li>
+                    <li>Olimpik Havuz Erişimi</li>
+                    <li>Sauna & Buhar Odası</li>
+                    <li>Grup Derslerine Katılım</li>
+                    <li class="disabled">Özel Ders (PT)</li>
+                </ul>
+               <a href="javascript:void(0)" class="select-btn" onclick="selectAndRedirect('gold')">PAKETİ SEÇ</a>
+            </div>
+
+            <div class="p-card">
+                <h3>VIP</h3>
+                <div class="price">2.500₺ <span>/ ay</span></div>
+                <ul>
+                    <li>Tüm Gold Özellikleri</li>
+                    <li>Haftalık 2 Saat Özel Ders</li>
+                    <li>VIP Dinlenme Alanı</li>
+                    <li>Ücretsiz Havlu & İçecek</li>
+                    <li>SPA & Masaj Hizmeti</li>
+                </ul>
+                <a href="javascript:void(0)" class="select-btn" onclick="selectAndRedirect('vip')">PAKETİ SEÇ</a>
+            </div>
+        </div>
+    </div>
+    <script>
+function selectAndRedirect(packageName) {
+    // 1. Seçilen paketi tarayıcı hafızasına kaydet
+    localStorage.setItem('selectedPackage', packageName);
+    
+    // 2. Kullanıcıyı login sayfasına gönder ve kayıt formunu açması için işaret bırak (?action=register)
+    window.location.href = "login.html?action=register";
+}
+</script>
+</body>
+</html>

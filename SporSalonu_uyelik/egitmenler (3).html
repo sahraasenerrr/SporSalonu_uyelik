@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Eğitmenlerimiz | NMS CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Eğitmenlere Özel Ek Stiller */
+        .trainer-section { 
+            padding: 100px 10%; 
+            background: #050505; 
+            border-bottom: 1px solid #111; 
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .trainer-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 80px; 
+            align-items: start;
+            width: 100%;
+        }
+
+        /* Sol Taraf: Kimlik */
+        .trainer-id h2 { font-family: 'Archivo Black'; font-size: 60px; line-height: 0.9; margin: 0; text-transform: uppercase; }
+        .trainer-id h2 span { color: var(--neon); }
+        
+        .specialty-tags { display: flex; gap: 10px; margin: 25px 0; }
+        .tag { border: 1px solid var(--neon); color: var(--neon); padding: 5px 15px; font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+
+        .trainer-bio { color: #666; line-height: 1.8; margin-top: 30px; font-size: 16px; max-width: 400px; }
+
+        /* Sağ Taraf: Program Tablosu */
+        .schedule-container h3 { font-family: 'Archivo Black'; font-size: 18px; letter-spacing: 2px; margin-bottom: 30px; color: #444; }
+        
+        .schedule-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; }
+        .schedule-table th { text-align: left; font-size: 12px; color: #444; padding: 15px; border-bottom: 1px solid #222; text-transform: uppercase; }
+        .schedule-table td { padding: 20px 15px; border-bottom: 1px solid #111; font-size: 15px; color: #bbb; transition: 0.3s; }
+        
+        .schedule-table tr:hover td { color: var(--neon); background: #0a0a0a; }
+        .time-slot { font-weight: bold; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NMS <span>CLUB</span></div>
+        <div class="nav-links">
+            <a href="index.html">ANA SAYFA</a>
+            <a href="hakkimizda.html">HAKKIMIZDA</a>
+            <a href="paketler.html">PAKETLER</a>
+        </div>
+    </nav>
+
+    <style>
+        .kontenjan-badge { font-size: 10px; font-weight: 900; padding: 4px 10px; letter-spacing: 0.5px; border-radius: 2px; }
+        .kontenjan-badge.var { color: var(--neon); border: 1px solid var(--neon); }
+        .kontenjan-badge.dolu { color: #ff4444; border: 1px solid #ff4444; }
+        .loading-text { text-align: center; color: var(--neon); padding: 100px; font-family: 'Archivo Black'; font-size: 24px; letter-spacing: 2px; }
+        .error-text { text-align: center; color: #ff4444; padding: 100px; font-family: 'Inter'; font-size: 16px; }
+    </style>
+
+    <div id="trainersContainer">
+        <div class="loading-text">EĞİTMEN PROGRAMLARI YÜKLENİYOR...</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('php/egitmen_ders_listele.php')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('trainersContainer');
+                    container.innerHTML = ''; // Temizle
+                    
+                    if (!data.success || !data.egitmenler || data.egitmenler.length === 0) {
+                        container.innerHTML = '<div class="error-text">Eğitmen bilgileri alınamadı veya henüz ders eklenmemiş.</div>';
+                        return;
+                    }
+
+                    data.egitmenler.forEach(egitmen => {
+                        // İsim ve soyismi ayır (stil için)
+                        const isimParcalari = egitmen.EgitmenAdi.split(' ');
+                        const ad = isimParcalari[0];
+                        const soyad = isimParcalari.slice(1).join(' ');
+
+                        // Ders tablolarını oluştur
+                        let derslerHtml = '';
+                        if (egitmen.Dersler && egitmen.Dersler.length > 0) {
+                            egitmen.Dersler.forEach(ders => {
+                                const isDolu = ders.KalanKontenjan <= 0;
+                                const badgeClass = isDolu ? 'dolu' : 'var';
+                                const badgeText = isDolu ? 'DOLU' : ders.KalanKontenjan + ' YER';
+
+                                derslerHtml += `
+                                    <tr>
+                                        <td>${ders.Gun}</td>
+                                        <td class="time-slot">${ders.Saat}</td>
+                                        <td>${ders.DersAdi}</td>
+                                        <td><span class="kontenjan-badge ${badgeClass}">${badgeText}</span></td>
+                                    </tr>
+                                `;
+                            });
+                        } else {
+                            derslerHtml = '<tr><td colspan="4">Henüz ders atanmamış.</td></tr>';
+                        }
+
+                        // Eğitmen HTML'i oluştur
+                        const sectionHtml = `
+                            <section class="trainer-section">
+                                <div class="trainer-container">
+                                    <div class="trainer-id">
+                                        <span class="branch-tag" style="color:#555;font-weight:bold;font-size:12px;letter-spacing:1px;margin-bottom:10px;display:block;">NMS // ${egitmen.SubeAdi.toUpperCase()}</span>
+                                        <h2>${ad}<br><span>${soyad}</span></h2>
+                                        <div class="specialty-tags"><span class="tag">${egitmen.UzmanlikAlani.toUpperCase()}</span></div>
+                                        <p class="trainer-bio">Alanında uzman NMS Club profesyoneli. Sınırlarını zorlamak ve gerçek potansiyelini keşfetmek için doğru yerdesin.</p>
+                                    </div>
+                                    <div class="schedule-container">
+                                        <h3 style="color:var(--neon);">HAFTALIK PROGRAM</h3>
+                                        <table class="schedule-table">
+                                            <tbody>
+                                                ${derslerHtml}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </section>
+                        `;
+
+                        container.innerHTML += sectionHtml;
+                    });
+                })
+                .catch(err => {
+                    document.getElementById('trainersContainer').innerHTML = '<div class="error-text">Sunucu ile bağlantı kurulamadı.</div>';
+                    console.error(err);
+                });
+        });
+    </script>
+</body>
+</html>

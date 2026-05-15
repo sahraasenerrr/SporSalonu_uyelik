@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Üye Paneli | NMS CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .panel-wrapper { padding: 120px 8%; max-width: 1200px; margin: 0 auto; }
+        
+        /* Ana Izgara Yapısı */
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 40px; 
+            align-items: start;
+        }
+
+        /* Profil Kartı */
+        .profile-card { 
+            background: #111; 
+            padding: 40px; 
+            border: 1px solid var(--neon); 
+            box-shadow: 15px 15px 0 var(--neon);
+        }
+
+        .user-header h2 { font-family: 'Archivo Black'; font-size: 32px; text-transform: uppercase; line-height: 1; }
+        .user-header span { color: var(--neon); }
+        .membership-id { color: #555; font-size: 12px; font-weight: bold; margin-top: 10px; display: block; }
+
+        /* Vücut Verileri Kartları */
+        .stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .stat-item { background: #080808; padding: 20px; border-left: 4px solid var(--neon); }
+        .stat-item label { font-size: 10px; color: #666; text-transform: uppercase; font-weight: bold; }
+        .stat-item div { font-family: 'Archivo Black'; font-size: 20px; margin-top: 5px; }
+
+        /* Üyelik Bilgileri Alanı */
+        .info-card { 
+            background: #111; 
+            padding: 45px; 
+            border: 1px solid #333; 
+            position: relative;
+        }
+
+        .info-card h3 { font-family: 'Archivo Black'; font-size: 24px; margin-bottom: 30px; border-bottom: 1px solid #222; padding-bottom: 15px; }
+        
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 14px; border-bottom: 1px solid #1a1a1a; padding-bottom: 10px; }
+        .detail-row span:first-child { color: #666; font-weight: bold; text-transform: uppercase; font-size: 11px; }
+        .detail-row span:last-child { color: white; font-weight: bold; }
+
+        .status-badge { background: var(--neon); color: black; padding: 4px 10px; font-size: 10px; font-weight: bold; }
+        
+        /* Çıkış butonu için navigasyon düzeni */
+        .panel-nav { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+    <nav class="panel-nav">
+        <div class="logo">NMS <span>ÜYE</span></div>
+        <div class="nav-links">
+            <a href="index.html" style="color: #ff4444; font-weight: bold;">GÜVENLİ ÇIKIŞ</a>
+        </div>
+    </nav>
+
+    <div class="panel-wrapper">
+        <div class="dashboard-grid">
+            
+            <!-- Sol: Kişisel Bilgiler -->
+            <div class="profile-card">
+                <div class="user-header">
+                    <h2>DENİZ <span>YILMAZ</span></h2>
+                    <span class="membership-id">ÜYELİK NO: #12485</span>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <label>Boy</label>
+                        <div>185 cm</div>
+                    </div>
+                    <div class="stat-item">
+                        <label>Kilo</label>
+                        <div>82 kg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ: Üyelik & Takip -->
+            <div class="info-card">
+                <h3>ÜYELİK DURUMU</h3>
+                
+                <div class="detail-row">
+                    <span>Mevcut Paket</span>
+                    <span style="color: var(--neon)">GOLD ÜYELİK (HAVUZ DAHİL)</span>
+                </div>
+                <div class="detail-row">
+                    <span>Üyelik Durumu</span>
+                    <span class="status-badge">AKTİF</span>
+                </div>
+                <div class="detail-row">
+                    <span>Kayıt Tarihi</span>
+                    <span>01.01.2026</span>
+                </div>
+                <div class="detail-row">
+                    <span>Kalan Süre</span>
+                    <span style="font-family: 'Archivo Black'; font-size: 18px;">245 GÜN</span>
+                </div>
+
+            
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
